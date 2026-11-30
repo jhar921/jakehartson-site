@@ -22,7 +22,7 @@ import {
   warmupChecksOf,
   warmupSets,
 } from "./lifts-domain.js";
-import { accessLoginUrl, isAccessBlocked, isAccessError } from "./lifts-access.js";
+import { accessLoginUrl, isAccessBlocked, isAccessDenied, isAccessError, isSigninAttempt } from "./lifts-access.js";
 
 const THEME_KEY = "lifts-theme";
 
@@ -875,7 +875,16 @@ export async function mountLiftsTracker(root) {
     store = ensureDraft(store);
     render(root);
   } catch (err) {
-    bootError = isAccessError(err) ? "Access required." : "Cannot reach the server store.";
+    if (isAccessError(err) && !isAccessDenied(err) && !isSigninAttempt()) {
+      // Top-level navigation to a new URL so Access can run. A same-URL href may no-op.
+      location.assign(accessLoginUrl());
+      return;
+    }
+    bootError = isAccessDenied(err)
+      ? "Access session could not be verified."
+      : isAccessError(err)
+        ? "Access required."
+        : "Cannot reach the server store.";
     render(root);
   }
 }
