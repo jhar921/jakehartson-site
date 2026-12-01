@@ -205,6 +205,8 @@ export default {
       headers.set("cache-control", "no-store");
     } else if (url.pathname.startsWith("/fonts/")) {
       headers.set("cache-control", "public, max-age=31536000, immutable");
+    } else if (/\.(js|css)$/.test(url.pathname)) {
+      headers.set("cache-control", "no-store");
     }
 
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });

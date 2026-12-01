@@ -14,6 +14,6 @@ Keep `workers_dev = false` and `preview_urls = false`.
    - `ACCESS_SERVICE_AUD` if the vault path uses a second Access app
    - Do not set `LIFTS_DEV_BYPASS_ACCESS`.
 4. Add the Access service-token policy for `/api/vault/*` described in the phase 1 `ENDPOINTS.md`. Leave the human Access policy in place for everything else.
-5. `npx wrangler deploy` from this directory.
+5. `npx wrangler deploy --keep-vars` from this directory. The `--keep-vars` flag is required: without it Wrangler deletes existing Worker vars (including `ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`, and `ACCESS_SERVICE_AUD`) that are not in `wrangler.toml`. Do not put those values in the repo.
 6. Confirm `/health` still 302s to Access when logged out, and that a signed-in visit loads Today.
 7. Rollback if needed: promote the currently live Worker version `042a9133` (rollback id `8f336115`) back to 100%.

@@ -1,7 +1,7 @@
 /**
- * Detect Cloudflare Access blocks and build the Sign in href.
- * A top-level document navigation to the app root lets the browser
- * follow Access's 302 to the team-domain login; fetch cannot.
+ * Detect Cloudflare Access blocks and build a cache-busted Sign in href.
+ * A top-level navigation to a new same-origin URL (not the current one)
+ * lets the browser reach Access; fetch cannot, and a same-URL href may not.
  */
 export function isAccessBlocked(res) {
   if (!res) return false;
@@ -18,7 +18,26 @@ export function isAccessError(err) {
   return err.status === 401 || err.status === 403;
 }
 
-/** App root. Use as an <a href> so login is a full document navigation. */
-export function accessLoginUrl(loc = globalThis.location) {
-  return new URL("/", loc.origin).href;
+/** True when the Worker rejected a session that already reached it (not an Access 302). */
+export function isAccessDenied(err) {
+  return Boolean(err && err.status === 403);
+}
+
+export function isSigninAttempt(loc = globalThis.location) {
+  try {
+    const href = loc.href || `${loc.origin || ""}/`;
+    return new URL(href, loc.origin || "https://lifts.jakehartson.com").searchParams.has("signin");
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Cache-busted app root. Use as an <a href> so login is a full document
+ * navigation that is not the current URL.
+ */
+export function accessLoginUrl(loc = globalThis.location, now = Date.now()) {
+  const url = new URL("/", loc.origin);
+  url.searchParams.set("signin", String(now));
+  return url.href;
 }
