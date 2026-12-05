@@ -68,6 +68,19 @@ h1, h2, h3 {
   transform: translateY(0);
 }
 
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  color: var(--color-teal);
+  font-weight: 600;
+}
+
+.footer-link:hover {
+  color: var(--color-teal-bright);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
