@@ -117,6 +117,11 @@ const PHONE_DISPLAY = '(858) 291-2054';
     border-width: 2px;
   }
 
+  .btn-primary:disabled {
+    cursor: wait;
+    opacity: 0.72;
+  }
+
   .hp {
     display: none !important;
   }
@@ -190,7 +195,9 @@ const PHONE_DISPLAY = '(858) 291-2054';
       event.preventDefault();
       if (!form.reportValidity()) return;
       const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const buttonLabel = button.textContent;
       button.disabled = true;
+      button.textContent = 'Sending…';
       error.hidden = true;
       try {
         await loadTurnstile();
@@ -209,6 +216,7 @@ const PHONE_DISPLAY = '(858) 291-2054';
         if (w.turnstile && widgetId) w.turnstile.reset(widgetId);
       } finally {
         button.disabled = false;
+        button.textContent = buttonLabel;
       }
     });
   }
