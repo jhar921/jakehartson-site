@@ -6,10 +6,10 @@ import History from '../components/History.astro';
 import Contact from '../components/Contact.astro';
 
 const siteUrl = 'https://jakehartson.com';
-// Approved title and description (Doyle Home Copy 2026-10-24).
+// Description redrafted 2026-12-05 around the peace theme. Pending Jake's approval.
 const title = 'Jake Hartson';
 const description =
-  'Jake Hartson, a strategist and operator in Orange County. A short history and a way to reach him.';
+  'Jake Hartson leads Search Ministries in Orange County, helping leaders and the people around them find peace.';
 const ogImage = `${siteUrl}/og-image.jpg`;
 const year = new Date().getFullYear();
 ---
@@ -49,7 +49,8 @@ const year = new Date().getFullYear();
       "name": "Jake Hartson",
       "url": `${siteUrl}/`,
       "image": ogImage,
-      "jobTitle": "Strategist and operator",
+      "jobTitle": "Area Director",
+      "worksFor": { "@type": "Organization", "name": "Search Ministries" },
       "homeLocation": {
         "@type": "Place",
         "name": "Orange County, CA"

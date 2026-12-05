@@ -1,28 +1,57 @@
 ---
-// Approved copy (Doyle Home Copy 2026-10-24, section 3). Word for word, live
-// site order, no years. About is the sixth line.
+// The story, told quietly: five stops on one thread, each a lesson about
+// peace. Organizations before Search are left unnamed at Jake's request.
+// Redrafted 2026-12-05.
 import { Image } from 'astro:assets';
 import familyPhoto from '../assets/jake-family.jpg';
 
-const items = [
-  ['Strategy consulting practice.', 'Founded and grew a strategy and people-development practice to six figures.'],
-  ['USC Marshall School of Business.', "Master's in business."],
-  ['U.S. Army officer.', 'Infantry leadership and Civil Affairs.'],
-  ['Organization development.', 'Pepperdine MSOD courses, Patterson Center strategic planning certification, GIANT leadership coaching.'],
-  ['Operator background.', 'Nonprofit and enterprise operations, systems, SOPs, workflow modernization.'],
-  ['About.', 'Lives in Orange County with his wife Kinsey and their four kids.'],
+const stops = [
+  {
+    where: 'U.S. Army officer',
+    lesson: 'Win the relationship first.',
+    detail: 'Infantry and Civil Affairs, leaving as a captain. The commanders worth following pushed hard and still took care of their people.',
+  },
+  {
+    where: 'A large church ministry',
+    lesson: 'Impact has to be sustainable.',
+    detail: 'I led special projects for a church with global reach. Changing the world once was not the hard part. Keeping a pace people could live with was.',
+  },
+  {
+    where: 'International development',
+    lesson: 'Peace is practical.',
+    detail: 'Schools, clinics, clean water, and medical evacuation for mountain communities in the Himalayas.',
+  },
+  {
+    where: 'My own practice',
+    lesson: 'High challenge deserves high support.',
+    detail: 'After an MBA from USC Marshall, I helped organizations give their people clarity on the mission and support to match what they ask.',
+  },
+  {
+    where: 'Search Ministries, Orange County',
+    lesson: 'Now, peace for the whole person.',
+    detail: 'As Area Director, I help people work out the big questions of life and find peace. The same work, brought home.',
+    now: true,
+  },
 ];
 ---
 
-<section class="mx-auto w-full max-w-5xl px-[var(--section-x)] py-[var(--section-y)]" aria-label="History">
-  <ul class="grid gap-3 sm:grid-cols-2">
-    {items.map(([title, detail]) => (
-      <li class="history-item rounded-xl border border-line bg-white/55 p-5 font-sans text-base leading-relaxed text-ink sm:p-6">
-        <strong class="mb-2 block font-semibold">{title}</strong>
-        <span class="block text-stone">{detail}</span>
+<section class="mx-auto w-full max-w-5xl px-[var(--section-x)] py-[var(--section-y)]" aria-labelledby="history-heading">
+  <h2 id="history-heading" class="font-display type-h2 mb-8 text-ink">Where I learned it</h2>
+
+  <ol class="timeline">
+    {stops.map((s) => (
+      <li class:list={['stop', { 'stop-now': s.now }]}>
+        <p class="font-sans text-sm font-semibold uppercase tracking-[0.08em] text-stone">{s.where}</p>
+        <p class="mt-1 font-display text-xl leading-snug text-ink sm:text-2xl">{s.lesson}</p>
+        <p class="prose-body mt-2 font-sans text-base leading-relaxed text-stone">{s.detail}</p>
       </li>
     ))}
-  </ul>
+  </ol>
+
+  <p class="prose-body mt-10 font-sans text-lg leading-relaxed text-ink">
+    I live in Orange County with my wife Kinsey and our four kids.
+  </p>
+
   <Image
     src={familyPhoto}
     alt="Jake with Kinsey and their four kids."
@@ -35,19 +64,52 @@ const items = [
 </section>
 
 <style>
-  .history-item {
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    padding-left: 2rem;
   }
 
-  .history-item:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--color-teal) 35%, var(--color-line));
-    box-shadow: 0 12px 26px rgba(16, 20, 18, 0.08);
+  .stop::before {
+    z-index: 1;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .history-item {
-      transition: none;
-    }
+  /* One segment per stop, from its dot down to the next, so the line ends at the last dot. */
+  .stop:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(-2rem + 0.425rem - 1px);
+    top: 1.15rem;
+    bottom: calc(-2.25rem - 0.3rem);
+    width: 2px;
+    background: var(--color-line);
+  }
+
+  .stop:nth-last-child(2)::after {
+    background: linear-gradient(var(--color-line), var(--color-teal));
+  }
+
+  .stop {
+    position: relative;
+  }
+
+  .stop::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.3rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 999px;
+    background: var(--color-paper);
+    border: 2px solid var(--color-line);
+  }
+
+  .stop-now::before {
+    background: var(--color-teal);
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-teal) 18%, transparent);
   }
 </style>
