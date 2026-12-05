@@ -31,6 +31,7 @@ const stops = [
     lesson: 'Now, peace for the whole person.',
     detail: 'As Area Director, I help people work out the big questions of life and find peace. The same work, brought home.',
     now: true,
+    href: 'https://searchoc.org',
   },
 ];
 ---
@@ -41,7 +42,7 @@ const stops = [
   <ol class="timeline">
     {stops.map((s) => (
       <li class:list={['stop', { 'stop-now': s.now }]}>
-        <p class="font-sans text-sm font-semibold uppercase tracking-[0.08em] text-stone">{s.where}</p>
+        <p class="font-sans text-sm font-semibold uppercase tracking-[0.08em] text-stone">{s.href ? <a href={s.href} class="stop-link">{s.where} <span aria-hidden="true">↗</span></a> : s.where}</p>
         <p class="mt-1 font-display text-xl leading-snug text-ink sm:text-2xl">{s.lesson}</p>
         <p class="prose-body mt-2 font-sans text-base leading-relaxed text-stone">{s.detail}</p>
       </li>
@@ -105,6 +106,17 @@ const stops = [
     border-radius: 999px;
     background: var(--color-paper);
     border: 2px solid var(--color-line);
+  }
+
+  .stop-link {
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .stop-link:hover {
+    color: var(--color-ink);
   }
 
   .stop-now::before {
