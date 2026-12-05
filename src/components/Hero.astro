@@ -28,6 +28,10 @@ import heroPhoto from '../assets/jake-hero.jpg';
     <div class="max-w-xl hero-copy">
       <h1 class="font-display type-brand mb-5 text-paper">Jake Hartson.</h1>
       <p class="font-display type-display text-paper">Strategist and operator in Orange County.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="hero-primary" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+        <a class="hero-secondary" href="/card/">Save contact card</a>
+      </div>
     </div>
   </div>
 </header>
@@ -41,6 +45,46 @@ import heroPhoto from '../assets/jake-hero.jpg';
 
   .hero-copy {
     animation: hero-rise 0.9s ease both;
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.7rem 1.15rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .hero-primary {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .hero-secondary {
+    border: 1px solid rgba(243, 245, 244, 0.72);
+    color: var(--color-paper);
+  }
+
+  .hero-primary:hover,
+  .hero-secondary:hover {
+    transform: translateY(-1px);
+  }
+
+  .hero-primary:hover {
+    background: #ffffff;
+  }
+
+  .hero-secondary:hover {
+    border-color: var(--color-paper);
+    background: rgba(243, 245, 244, 0.12);
   }
 
   @keyframes hero-pan {
@@ -69,6 +113,11 @@ import heroPhoto from '../assets/jake-hero.jpg';
       animation: none;
       transform: none;
       opacity: 1;
+    }
+
+    .hero-primary,
+    .hero-secondary {
+      transition: none;
     }
   }
 </style>

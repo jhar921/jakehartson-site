@@ -14,21 +14,40 @@ const items = [
 ];
 ---
 
-<section class="mx-auto w-full max-w-[var(--content-max)] px-[var(--section-x)] py-[var(--section-y)]" aria-label="History">
-  <ul class="space-y-6">
+<section class="mx-auto w-full max-w-5xl px-[var(--section-x)] py-[var(--section-y)]" aria-label="History">
+  <ul class="grid gap-3 sm:grid-cols-2">
     {items.map(([title, detail]) => (
-      <li class="border-t border-line pt-5 font-sans text-base leading-relaxed text-ink">
-        <strong class="font-semibold">{title}</strong> {detail}
+      <li class="history-item rounded-xl border border-line bg-white/55 p-5 font-sans text-base leading-relaxed text-ink sm:p-6">
+        <strong class="mb-2 block font-semibold">{title}</strong>
+        <span class="block text-stone">{detail}</span>
       </li>
     ))}
   </ul>
   <Image
     src={familyPhoto}
     alt="Jake with Kinsey and their four kids."
-    width={900}
-    widths={[400, 640, 720, 900]}
-    sizes="(min-width: 672px) 608px, calc(100vw - 2.5rem)"
+    width={960}
+    widths={[400, 640, 960, 1280, 1920]}
+    sizes="(min-width: 1024px) 960px, calc(100vw - clamp(2.5rem, 8vw, 4rem))"
     loading="lazy"
-    class="mt-8 w-full rounded-xl object-cover"
+    class="mt-5 w-full rounded-xl object-cover shadow-[0_18px_42px_rgba(16,20,18,0.14)]"
   />
 </section>
+
+<style>
+  .history-item {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .history-item:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--color-teal) 35%, var(--color-line));
+    box-shadow: 0 12px 26px rgba(16, 20, 18, 0.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .history-item {
+      transition: none;
+    }
+  }
+</style>

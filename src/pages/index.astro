@@ -11,6 +11,7 @@ const title = 'Jake Hartson';
 const description =
   'Jake Hartson, a strategist and operator in Orange County. A short history and a way to reach him.';
 const ogImage = `${siteUrl}/og-image.jpg`;
+const year = new Date().getFullYear();
 ---
 
 <html lang="en">
@@ -56,11 +57,16 @@ const ogImage = `${siteUrl}/og-image.jpg`;
     })} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <Hero />
-    <main>
+    <main id="main-content" tabindex="-1">
       <Story />
       <History />
       <Contact />
     </main>
+    <footer class="mx-auto flex w-full max-w-5xl flex-col gap-3 px-[var(--section-x)] pb-8 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Jake Hartson</p>
+      <a href="/card/" class="footer-link">Contact card <span aria-hidden="true">→</span></a>
+    </footer>
   </body>
 </html>
