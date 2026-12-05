@@ -1,20 +1,43 @@
 ---
-// Approved copy (Doyle Home Copy 2026-10-24, section 3). Word for word, live
-// site order, no years. About is the sixth line.
+// Recap grid. First person throughout, no repeat of the story above, no
+// keyword lists. Drafted 2026-12-05 from Jake's account.
 import { Image } from 'astro:assets';
 import familyPhoto from '../assets/jake-family.jpg';
 
 const items = [
-  ['Strategy consulting practice.', 'Founded and grew a strategy and people-development practice to six figures.'],
-  ['USC Marshall School of Business.', "Master's in business."],
-  ['U.S. Army officer.', 'Infantry leadership and Civil Affairs.'],
-  ['Organization development.', 'Pepperdine MSOD courses, Patterson Center strategic planning certification, GIANT leadership coaching.'],
-  ['Operator background.', 'Nonprofit and enterprise operations, systems, SOPs, workflow modernization.'],
-  ['About.', 'Lives in Orange County with his wife Kinsey and their four kids.'],
+  [
+    'U.S. Army officer.',
+    'Six years active duty, two in the reserves. I left as a captain, and most of it as an executive officer.',
+  ],
+  [
+    'Civil Affairs.',
+    'Operations inside cultures I did not grow up in. The job was always the same: win the relationship before you flex any force.',
+  ],
+  [
+    'Saddleback Church.',
+    'I led special projects for Rick Warren. They had changed the world once. We worked on how to do it again.',
+  ],
+  [
+    'Himalayas, Nepal.',
+    'International development. Schools, clinics, medical evacuation platforms, and clean water.',
+  ],
+  [
+    'My practice.',
+    'I founded and grew a strategy and people-development practice. I work on the gap between what an organization asks and what it gives.',
+  ],
+  [
+    'Training.',
+    'MBA from USC Marshall. Pepperdine MSOD coursework, Patterson Center strategic planning certification, GIANT leadership coaching.',
+  ],
 ];
 ---
 
-<section class="mx-auto w-full max-w-5xl px-[var(--section-x)] py-[var(--section-y)]" aria-label="History">
+<section class="mx-auto w-full max-w-5xl px-[var(--section-x)] py-[var(--section-y)]" aria-labelledby="history-heading">
+  <h2 id="history-heading" class="font-display type-h2 mb-3 text-ink">The short version</h2>
+  <p class="prose-body mb-7 font-sans text-base leading-relaxed text-stone">
+    The whole path, in six lines.
+  </p>
+
   <ul class="grid gap-3 sm:grid-cols-2">
     {items.map(([title, detail]) => (
       <li class="history-item rounded-xl border border-line bg-white/55 p-5 font-sans text-base leading-relaxed text-ink sm:p-6">
@@ -23,6 +46,11 @@ const items = [
       </li>
     ))}
   </ul>
+
+  <p class="prose-body mt-7 font-sans text-lg leading-relaxed text-ink">
+    I live in Orange County with my wife Kinsey and our four kids.
+  </p>
+
   <Image
     src={familyPhoto}
     alt="Jake with Kinsey and their four kids."
