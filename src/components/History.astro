@@ -8,29 +8,35 @@ import familyPhoto from '../assets/jake-family.jpg';
 const stops = [
   {
     where: 'U.S. Army officer',
+    years: '2011–2019',
     lesson: 'Win the relationship first.',
     detail: 'Infantry and Civil Affairs, leaving as a captain. The commanders worth following pushed hard and still took care of their people.',
   },
   {
     where: 'A large church ministry',
+    years: '2015–2019',
     lesson: 'Impact has to be sustainable.',
     detail: 'I led special projects for a church with global reach. Changing the world once was not the hard part. Keeping a pace people could live with was.',
   },
   {
     where: 'International development',
+    years: '2019–2020',
     lesson: 'Peace is practical.',
     detail: 'Schools, clinics, clean water, and medical evacuation for mountain communities in the Himalayas.',
   },
   {
     where: 'My own practice',
+    years: '2020–2024',
     lesson: 'High challenge deserves high support.',
     detail: 'After an MBA from USC Marshall, I helped organizations give their people clarity on the mission and support to match what they ask.',
   },
   {
-    where: 'Search Ministries, Orange County',
+    where: 'Search Ministries',
+    years: '2025–now',
     lesson: 'Now, peace for the whole person.',
-    detail: 'As Area Director, I help people work out the big questions of life and find peace. The same work, brought home.',
+    detail: 'As Area Director in Orange County, I help people work out the big questions of life and find peace. The same work, brought home.',
     now: true,
+    href: 'https://searchoc.org',
   },
 ];
 ---
@@ -41,7 +47,7 @@ const stops = [
   <ol class="timeline">
     {stops.map((s) => (
       <li class:list={['stop', { 'stop-now': s.now }]}>
-        <p class="font-sans text-sm font-semibold uppercase tracking-[0.08em] text-stone">{s.where}</p>
+        <p class="font-sans text-sm font-semibold uppercase tracking-[0.08em] text-stone"><span class="stop-years">{s.years}</span>{s.href ? <a href={s.href} class="stop-link">{s.where} <span aria-hidden="true">↗</span></a> : s.where}</p>
         <p class="mt-1 font-display text-xl leading-snug text-ink sm:text-2xl">{s.lesson}</p>
         <p class="prose-body mt-2 font-sans text-base leading-relaxed text-stone">{s.detail}</p>
       </li>
@@ -105,6 +111,23 @@ const stops = [
     border-radius: 999px;
     background: var(--color-paper);
     border: 2px solid var(--color-line);
+  }
+
+  .stop-years {
+    margin-right: 0.6rem;
+    color: var(--color-teal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stop-link {
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .stop-link:hover {
+    color: var(--color-ink);
   }
 
   .stop-now::before {
