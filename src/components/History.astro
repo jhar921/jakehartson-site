@@ -17,9 +17,9 @@ const stops = [
     detail: 'I led special projects for a church with global reach. Changing the world once was not the hard part. Keeping a pace people could live with was.',
   },
   {
-    where: 'International development in the Himalayas',
+    where: 'International development',
     lesson: 'Peace is practical.',
-    detail: 'Schools, clinics, clean water, and medical evacuation for mountain communities.',
+    detail: 'Schools, clinics, clean water, and medical evacuation for mountain communities in the Himalayas.',
   },
   {
     where: 'My own practice',
@@ -72,13 +72,22 @@ const stops = [
     padding-left: 2rem;
   }
 
-  .timeline::before {
+  .stop::before {
+    z-index: 1;
+  }
+
+  /* One segment per stop, from its dot down to the next, so the line ends at the last dot. */
+  .stop:not(:last-child)::after {
     content: '';
     position: absolute;
-    left: 0.4rem;
-    top: 0.5rem;
-    bottom: 0.5rem;
+    left: calc(-2rem + 0.425rem - 1px);
+    top: 1.15rem;
+    bottom: calc(-2.25rem - 0.3rem);
     width: 2px;
+    background: var(--color-line);
+  }
+
+  .stop:nth-last-child(2)::after {
     background: linear-gradient(var(--color-line), var(--color-teal));
   }
 
