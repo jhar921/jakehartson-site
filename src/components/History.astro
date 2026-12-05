@@ -1,42 +1,30 @@
 ---
-// Recap grid. First person throughout, no repeat of the story above, no
-// keyword lists. Drafted 2026-12-05 from Jake's account.
+// The story, told quietly: four stops, one line each. Redrafted 2026-12-05.
 import { Image } from 'astro:assets';
 import familyPhoto from '../assets/jake-family.jpg';
 
 const items = [
   [
-    'U.S. Army officer.',
-    'Six years active duty, two in the reserves. I left as a captain, and most of it as an executive officer.',
-  ],
-  [
-    'Civil Affairs.',
-    'Operations inside cultures I did not grow up in. The job was always the same: win the relationship before you flex any force.',
+    'Army officer.',
+    'Infantry and Civil Affairs. The best commanders pushed hard and still took care of their people. Win the relationship first.',
   ],
   [
     'Saddleback Church.',
-    'I led special projects for Rick Warren. They had changed the world once. We worked on how to do it again.',
+    'Special projects for Rick Warren. Global impact, and the hard question of whether people could keep that pace.',
   ],
   [
-    'Himalayas, Nepal.',
-    'International development. Schools, clinics, medical evacuation platforms, and clean water.',
+    'The Himalayas of Nepal.',
+    'Schools, clinics, and clean water.',
   ],
   [
-    'My practice.',
-    'I founded and grew a strategy and people-development practice. I work on the gap between what an organization asks and what it gives.',
-  ],
-  [
-    'Training.',
-    'MBA from USC Marshall. Pepperdine MSOD coursework, Patterson Center strategic planning certification, GIANT leadership coaching.',
+    'Now.',
+    'An MBA from USC Marshall, and a practice helping leaders match high challenge with high support.',
   ],
 ];
 ---
 
 <section class="mx-auto w-full max-w-5xl px-[var(--section-x)] py-[var(--section-y)]" aria-labelledby="history-heading">
-  <h2 id="history-heading" class="font-display type-h2 mb-3 text-ink">The short version</h2>
-  <p class="prose-body mb-7 font-sans text-base leading-relaxed text-stone">
-    The whole path, in six lines.
-  </p>
+  <h2 id="history-heading" class="font-display type-h2 mb-6 text-ink">Where I learned it</h2>
 
   <ul class="grid gap-3 sm:grid-cols-2">
     {items.map(([title, detail]) => (

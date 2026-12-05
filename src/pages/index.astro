@@ -2,16 +2,14 @@
 import '../styles/global.css';
 import Hero from '../components/Hero.astro';
 import Story from '../components/Story.astro';
-import Quote from '../components/Quote.astro';
-import Help from '../components/Help.astro';
 import History from '../components/History.astro';
 import Contact from '../components/Contact.astro';
 
 const siteUrl = 'https://jakehartson.com';
-// Approved title and description (Doyle Home Copy 2026-10-24).
+// Description redrafted 2026-12-05 around the peace theme. Pending Jake's approval.
 const title = 'Jake Hartson';
 const description =
-  'Jake Hartson helps mission-driven organizations match high challenge with high support. A short history and a way to reach him.';
+  'Jake Hartson helps leaders find peace in ambitious work: high challenge, matched with high support.';
 const ogImage = `${siteUrl}/og-image.jpg`;
 const year = new Date().getFullYear();
 ---
@@ -63,8 +61,6 @@ const year = new Date().getFullYear();
     <Hero />
     <main id="main-content" tabindex="-1">
       <Story />
-      <Quote />
-      <Help />
       <History />
       <Contact />
     </main>
